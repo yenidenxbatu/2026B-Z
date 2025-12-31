@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Zeynep 💜 Ömürlük Bir Hikâye</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #2b1055, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+  }
+
+  /* Yıldızlar */
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    width: 90%;
+    max-width: 440px;
+    border-radius: 28px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+    animation: fadeIn 2s ease;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #8e44ad;
+    margin-bottom: 14px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  button {
+    margin-top: 22px;
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #8e44ad;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #6c3483;
+    transform: scale(1.06);
+  }
+
+  .hidden {
+    display: none;
+    margin-top: 22px;
+    font-size: 19px;
+    color: #6a0dad;
+    line-height: 1.7;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Kalpler */
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    color: #b57edc;
+    animation: floatUp 6s linear infinite;
+  }
+
+  /* Güller */
+  .rose {
+    position: absolute;
+    font-size: 26px;
+    animation: floatRose 7s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  @keyframes floatRose {
+    from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💜 Zeynep 💜</h1>
+
+  <p>
+    Hayat bazen sessizce güzelleşir.<br>
+    Benimki seni tanıdığım an başladı.<br><br>
+
+    Yan yana yürümeyi,<br>
+    birlikte büyümeyi,<br>
+    her yıl daha çok sevmeyi istiyorum.
+  </p>
+
+  <button onclick="goster()">Kalbimi Oku 💌</button>
+
+  <div id="mesaj" class="hidden">
+    Zeynep,<br><br>
+    Bu bir anlık his değil…<br>
+    Ömürlük bir yol isteği.<br><br>
+
+    Yeni yıllarda,<br>
+    aynı hayallerde,<br>
+    aynı kalpte buluşalım.<br><br>
+
+    💜 Sevgilim…
+  </div>
+</div>
+
+<script>
+/* Mesaj */
+function goster() {
+  document.getElementById("mesaj").style.display = "block";
+}
+
+/* Yıldızlar */
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.width = star.style.height = Math.random() * 3 + 1 + "px";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(star);
+}
+
+/* Kalpler */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 350);
+
+/* Güller */
+setInterval(() => {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(rose);
+  setTimeout(() => rose.remove(), 7000);
+}, 900);
+</script>
+
+</body>
+</html>
